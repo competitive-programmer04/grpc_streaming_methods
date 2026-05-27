@@ -1,0 +1,18 @@
+syntax="proto3";
+
+package main;
+
+option go_package="/proto/gen;genpb";
+
+service Number{
+    rpc SendNumber(stream NumberRequest) returns (NumberResponse);
+}
+
+message NumberRequest{
+    int32 Number=1;
+}
+message NumberResponse{
+    int32 Sum=1;
+}
+
+

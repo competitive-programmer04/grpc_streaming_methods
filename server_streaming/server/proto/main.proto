@@ -1,0 +1,18 @@
+syntax="proto3";
+
+package main;
+
+option go_package="/proto/gen;genpb";
+
+service Fibonacci{
+    rpc GenerateFibonacci (FibonacciRequest) returns (stream FibonacciResponse);
+}
+
+message FibonacciRequest{
+    int32 N=1;
+}
+
+message FibonacciResponse{
+    int32 Number=1;
+}
+
